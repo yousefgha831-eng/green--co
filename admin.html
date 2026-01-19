@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Green Leaf Café</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="ph-fill ph-plant"></i> GLC Admin
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active"><i class="ph ph-squares-four"></i> Dashboard</a></li>
+                <li><a href="#" onclick="alert('Feature coming soon')"><i class="ph ph-list"></i> Menu Management</a>
+                </li>
+                <li><a href="#" onclick="alert('Feature coming soon')"><i class="ph ph-qr-code"></i> QR Codes</a></li>
+                <li><a href="index.html"><i class="ph ph-arrow-left"></i> Back to Site</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-main">
+            <h1>Dashboard Overview</h1>
+
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <h3>Total Orders</h3>
+                    <div class="stat-value" id="total-orders">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Today's Revenue</h3>
+                    <div class="stat-value" id="total-revenue">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Tables</h3>
+                    <div class="stat-value" id="active-tables">0</div>
+                </div>
+            </div>
+
+            <h2>Recent Orders</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Table</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-orders-table">
+                    <!-- Injected via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+    <script>
+        function renderDashboard() {
+            const orders = Store.getOrders(); // All orders
+
+            // Stats
+            document.getElementById('total-orders').innerText = orders.length;
+            const revenue = orders.reduce((sum, o) => sum + o.total, 0);
+            document.getElementById('total-revenue').innerText = Store.formatCurrency(revenue);
+
+            // Active Tables (Simulated by checking non-completed orders)
+            const active = new Set(orders.filter(o => o.status !== 'completed').map(o => o.table)).size;
+            document.getElementById('active-tables').innerText = active;
+
+            // Table
+            const tbody = document.getElementById('admin-orders-table');
+            // Show last 10 orders
+            const recentOrders = [...orders].reverse().slice(0, 10);
+
+            tbody.innerHTML = recentOrders.map(order => `
+                <tr>
+                    <td>${order.id}</td>
+                    <td>${order.table}</td>
+                    <td><span style="text-transform: capitalize; font-weight: 500;">${order.status}</span></td>
+                    <td>${Store.formatCurrency(order.total)}</td>
+                    <td>${new Date(order.timestamp).toLocaleTimeString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Listen for updates
+        window.addEventListener('storage', (e) => {
+            if (e.key === Store.KEYS.ORDERS) {
+                renderDashboard();
+            }
+        });
+
+        renderDashboard();
+    </script>
+</body>
+
+</html>

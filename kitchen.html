@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Display - Green Leaf Café</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="kds-container">
+        <div class="kds-header">
+            <div>
+                <h1>Kitchen Display</h1>
+                <p>Live Orders Feed</p>
+            </div>
+            <div id="clock" style="font-size: 1.5rem; font-weight: 700;">--:--</div>
+        </div>
+
+        <div id="orders-grid" class="order-columns">
+            <!-- Orders will be injected here by JS -->
+            <p>Waiting for orders...</p>
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+    <script>
+        // Kitchen Logic
+        function renderOrders() {
+            const orders = Store.getOrders().filter(o => o.status !== 'completed');
+            const grid = document.getElementById('orders-grid');
+
+            if (orders.length === 0) {
+                grid.innerHTML = '<p>No active orders.</p>';
+                return;
+            }
+
+            grid.innerHTML = orders.map(order => `
+                <div class="order-card status-${order.status}">
+                    <div class="order-card-header">
+                        <span class="table-number">Table ${order.table || 'N/A'}</span>
+                        <span class="order-time">${new Date(order.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                    </div>
+                    <ul class="order-items-list">
+                        ${order.items.map(item => `<li>x${item.quantity} ${item.name}</li>`).join('')}
+                    </ul>
+                    <div class="order-actions">
+                        ${order.status === 'pending' ? `<button onclick="updateStatus('${order.id}', 'preparing')" class="btn btn-primary btn-small">Start Preparing</button>` : ''}
+                        ${order.status === 'preparing' ? `<button onclick="updateStatus('${order.id}', 'ready')" class="btn btn-primary btn-small" style="background-color: #f1c40f; color: black;">Mark Ready</button>` : ''}
+                        ${order.status === 'ready' ? `<button onclick="updateStatus('${order.id}', 'completed')" class="btn btn-outline btn-small">Complete</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStatus(id, status) {
+            Store.updateOrderStatus(id, status);
+            renderOrders();
+        }
+
+        // Live Clock
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+        }, 1000);
+
+        // Listen for updates
+        window.addEventListener('storage', (e) => {
+            if (e.key === Store.KEYS.ORDERS) {
+                renderOrders();
+            }
+        });
+
+        // Initial render
+        renderOrders();
+    </script>
+</body>
+
+</html>

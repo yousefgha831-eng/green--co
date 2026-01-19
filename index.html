@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Leaf Café - Natural, Fresh, Cozy</title>
+    <meta name="description"
+        content="Experience nature and fresh flavors at Green Leaf Café. Specialty coffee, herbal teas, and a cozy eco-friendly atmosphere.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons (Phosp
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Data Store -->
+    <script src="store.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="ph-fill ph-plant" style="color: var(--color-primary);"></i>
+                Green Leaf Café
+            </a>
+            <div class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </div>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact" class="btn btn-primary" style="padding: 0.5rem 1.5rem; color: white;">Visit Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Placeholder for the Hero Image created earlier -->
+        <img src="/Users/mpa/.gemini/antigravity/brain/102b71a1-0a0b-4e0c-a247-a0fb88bea796/cafe_hero_interior_1767702750361.png"
+            alt="Cozy Cafe Interior" class="hero-bg">
+        <div class="hero-content">
+            <h1 class="hero-title">A Natural Escape in the City</h1>
+            <p class="hero-text">Organic coffee, herbal teas, and a peaceful atmosphere inspired by nature.</p>
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="#about" class="btn btn-outline" style="border-color: white; color: white; margin-left: 1rem;">Our
+                Story</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-img-wrapper reveal">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1000&auto=format&fit=crop"
+                    alt="Pouring Coffee" class="about-img">
+            </div>
+            <div class="about-content reveal">
+                <div class="section-badge"
+                    style="color: var(--color-secondary); font-weight: 600; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                    EST. 2024</div>
+                <h2>Brewed with Intention</h2>
+                <p>At Green Leaf Café, we believe in the power of nature to restore and rejuvenate. Every cup we serve
+                    is crafted from ethically sourced beans and organic ingredients.</p>
+                <p>Our space is designed to be your sanctuary—a place where minimalist design meets the warmth of
+                    natural wood and abundant greenery. Sustainable, eco-friendly, and always welcoming.</p>
+                <a href="#gallery" class="btn btn-outline" style="margin-top: 1rem;">See the Space</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title reveal">Our Menu</h2>
+            <p class="section-subtitle reveal">Curated flavors from nature</p>
+
+            <div class="menu-filters reveal">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="coffee">Coffee</button>
+                <button class="filter-btn" data-filter="tea">Tea</button>
+                <button class="filter-btn" data-filter="dessert">Desserts</button>
+            </div>
+
+            <div class="menu-grid reveal">
+                <!-- Helper: I'll use the generated Matcha image for at least one item -->
+                <div class="menu-item" data-category="tea">
+                    <img src="/Users/mpa/.gemini/antigravity/brain/102b71a1-0a0b-4e0c-a247-a0fb88bea796/matcha_latte_art_1767702766112.png"
+                        alt="Matcha Latte" class="menu-img">
+                    <h3 class="menu-name">Ceremonial Matcha Latte</h3>
+                    <p class="menu-desc">Premium grade matcha whisked to perfection with oat milk.</p>
+                    <div class="menu-price">$5.50</div>
+                </div>
+
+                <div class="menu-item" data-category="coffee">
+                    <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1000&auto=format&fit=crop"
+                        alt="Latte" class="menu-img">
+                    <h3 class="menu-name">Honey Oat Latte</h3>
+                    <p class="menu-desc">Espresso with steamed oat milk and local raw honey.</p>
+                    <div class="menu-price">$6.00</div>
+                </div>
+
+                <div class="menu-item" data-category="coffee">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1000&auto=format&fit=crop"
+                        alt="Pour Over" class="menu-img">
+                    <h3 class="menu-name">Single Origin Pour Over</h3>
+                    <p class="menu-desc">Rotating selection of ethically sourced beans.</p>
+                    <div class="menu-price">$4.50</div>
+                </div>
+
+                <div class="menu-item" data-category="dessert">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec027388419?q=80&w=1000&auto=format&fit=crop"
+                        alt="Cake" class="menu-img">
+                    <h3 class="menu-name">Pistachio Rose Cake</h3>
+                    <p class="menu-desc">Light sponge cake with pistachio cream and rose petals.</p>
+                    <div class="menu-price">$7.00</div>
+                </div>
+                <div class="menu-item" data-category="dessert">
+                    <img src="https://images.unsplash.com/photo-1563729768-749156637eac?q=80&w=1000&auto=format&fit=crop"
+                        alt="Tart" class="menu-img">
+                    <h3 class="menu-name">Lemon Basil Tart</h3>
+                    <p class="menu-desc">Zesty lemon curd with a hint of fresh basil on a buttery crust.</p>
+                    <div class="menu-price">$4.00</div>
+                </div>
+
+                <div class="menu-item" data-category="tea">
+                    <img src="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?q=80&w=1000&auto=format&fit=crop"
+                        alt="Herbal Tea" class="menu-img">
+                    <h3 class="menu-name">Lavender Chamomile</h3>
+                    <p class="menu-desc">A soothing blend of organic chamomile flowers and lavender.</p>
+                    <div class="menu-price">$4.50</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="menu" style="background-color: var(--color-bg-alt);">
+        <div class="container">
+            <h2 class="section-title reveal">The Space</h2>
+            <p class="section-subtitle reveal">Where nature meets comfort</p>
+
+            <div class="menu-grid reveal" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1000&auto=format&fit=crop"
+                    style="height: 300px; object-fit: cover;" alt="Interior 1">
+                <img src="/Users/mpa/.gemini/antigravity/brain/102b71a1-0a0b-4e0c-a247-a0fb88bea796/cafe_hero_interior_1767702750361.png"
+                    style="height: 300px; object-fit: cover;" alt="Interior 2">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1000&auto=format&fit=crop"
+                    style="height: 300px; object-fit: cover;" alt="Interior 3">
+                <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1000&auto=format&fit=crop"
+                    style="height: 300px; object-fit: cover;" alt="Coffee Detail">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Green Leaf Café</h3>
+                    <p>A sustainable sanctuary for coffee lovers and nature enthusiasts.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" class="logo" style="color: white; font-size: 1rem;">
+                            <img src="/Users/mpa/.gemini/antigravity/brain/102b71a1-0a0b-4e0c-a247-a0fb88bea796/green_leaf_cafe_logo_1767702734659.png"
+                                style="height:30px; background: white; border-radius: 50%; padding: 2px;">
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Visit Us</h3>
+                    <p>123 Forest Avenue<br>Eco District, NY 10012</p>
+                    <p style="margin-top: 0.5rem;">Mon-Sun: 7am - 8pm</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p>hello@greenleafcafe.com</p>
+                    <p>(555) 123-4567</p>
+                    <div class="social-links" style="margin-top: 1rem; font-size: 1.5rem;">
+                        <i class="ph ph-instagram-logo"></i>
+                        <i class="ph ph-facebook-logo"></i>
+                        <i class="ph ph-pinterest-logo"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Green Leaf Café. Designed with nature in mind.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Floating Button -->
+    <div class="floating-cart-btn" id="cart-toggle">
+        <i class="ph-fill ph-shopping-cart"></i>
+        <div class="cart-count" id="cart-count">0</div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button class="btn-outline" id="close-cart" style="padding: 0.5rem; border: none; font-size: 1.5rem;"><i
+                    class="ph ph-x"></i></button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <!-- Items injected by JS -->
+            <p style="text-align: center; color: #888; margin-top: 2rem;">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="table-number" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Table
+                    Number</label>
+                <input type="number" id="table-number" placeholder="Enter Table #"
+                    style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+
+            <button class="btn btn-primary" id="checkout-btn" style="width: 100%;">Place Order</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
